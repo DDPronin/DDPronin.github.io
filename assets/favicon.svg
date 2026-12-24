@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#2457a7"/><text x="32" y="43" text-anchor="middle" fill="white" font-family="Georgia,serif" font-size="34">dp</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="#1d385d">
+  <title>dp · Контур</title>
+  <style>@media(prefers-color-scheme:dark){svg{fill:#eef5ff}}</style>
+  <path fill-rule="evenodd" d="M10 0h4v32H2a2 2 0 0 1-2-2V20a2 2 0 0 1 2-2h8zM4 22v6h6v-6zM18 0h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H22v18h-4zM22 4v6h6V4z"/>
+</svg>

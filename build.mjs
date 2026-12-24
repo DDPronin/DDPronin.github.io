@@ -190,6 +190,8 @@ const home = lang => lang === 'en' ? '' : 'ru/';
 const route = (lang, key) => `${home(lang)}${key === 'cv' ? 'cv/' : key ? `research/${research[key].slug}/` : ''}`;
 const link = (url, label, cls = '') => `<a${cls ? ` class="${cls}"` : ''} href="${esc(url)}">${label}</a>`;
 
+const favicon = rel => `<link rel="icon" href="${rel}assets/favicon.svg?v=2" type="image/svg+xml">`;
+
 function document(lang, key, body, meta) {
   const t = text[lang], path = route(lang, key);
   const isResearch = Boolean(key && key !== 'cv');
@@ -207,7 +209,7 @@ function document(lang, key, body, meta) {
   gtag('js', new Date());
   gtag('config', 'G-VGW93F30CH');
 </script>`;
-  const head = `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(meta.title)}</title><meta name="description" content="${esc(meta.description)}"><meta name="google-site-verification" content="-tZKN1_AK3pRdSizpO0ij21z4VwoRTKR8ajikITCX8Q"><meta name="theme-color" content="#ffffff"><meta property="og:type" content="website"><meta property="og:title" content="${esc(meta.title)}"><meta property="og:description" content="${esc(meta.description)}"><meta property="og:locale" content="${lang==='ru'?'ru_RU':'en_US'}">${currentUrl ? `<link rel="canonical" href="${currentUrl}"><meta property="og:url" content="${currentUrl}">` + ['en','ru'].map(l=>`<link rel="alternate" hreflang="${l}" href="${base}/${route(l,key)}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${base}/${route('en',key)}">` : ''}<link rel="icon" href="${rel}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${rel}assets/style.css?v=${key === 'cv' ? 4 : key ? 5 : 6}"><script defer src="${rel}assets/site.js${key === 'cv' ? '' : '?v=2'}"></script><script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>${googleTag}</head>`;
+  const head = `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(meta.title)}</title><meta name="description" content="${esc(meta.description)}"><meta name="google-site-verification" content="-tZKN1_AK3pRdSizpO0ij21z4VwoRTKR8ajikITCX8Q"><meta name="theme-color" content="#ffffff"><meta property="og:type" content="website"><meta property="og:title" content="${esc(meta.title)}"><meta property="og:description" content="${esc(meta.description)}"><meta property="og:locale" content="${lang==='ru'?'ru_RU':'en_US'}">${currentUrl ? `<link rel="canonical" href="${currentUrl}"><meta property="og:url" content="${currentUrl}">` + ['en','ru'].map(l=>`<link rel="alternate" hreflang="${l}" href="${base}/${route(l,key)}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${base}/${route('en',key)}">` : ''}${favicon(rel)}<link rel="stylesheet" href="${rel}assets/style.css?v=${key === 'cv' ? 4 : key ? 5 : 6}"><script defer src="${rel}assets/site.js${key === 'cv' ? '' : '?v=2'}"></script><script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>${googleTag}</head>`;
   const navLabel = lang === 'ru' ? 'Основная навигация' : 'Main navigation';
   const pageLink = id => (key ? local(home(lang)) : '') + '#' + id;
   const researchLink = link(pageLink('research'),t.nav[0]);
@@ -523,5 +525,5 @@ for (const lang of ['en','ru']) {
 await writeFile(join(root,'.nojekyll'),'');
 await writeFile(join(root,'robots.txt'), `User-agent: *\nAllow: /\n${base?'Sitemap: '+base+'/sitemap.xml\n':''}`);
 if(base) await writeFile(join(root,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+pages.map(p=>`<url><loc>${esc(base+'/'+p)}</loc></url>`).join('')+'</urlset>');
-await writeFile(join(root,'404.html'),`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found — Dmitry Pronin</title><body style="font:18px system-ui;max-width:40rem;margin:12vh auto;padding:24px"><h1>Page not found / Страница не найдена</h1><p><a href="${base||'/'}">Home / На главную</a></p></body></html>`);
+await writeFile(join(root,'404.html'),`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found — Dmitry Pronin</title>${favicon(base+'/')}<body style="font:18px system-ui;max-width:40rem;margin:12vh auto;padding:24px"><h1>Page not found / Страница не найдена</h1><p><a href="${base||'/'}">Home / На главную</a></p></body></html>`);
 console.log(`Built ${pages.length} bilingual pages. ${base?'Public URL: '+base:'No public URL configured; canonical URLs and sitemap are deferred.'}`);
