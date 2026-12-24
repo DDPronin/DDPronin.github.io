@@ -24,7 +24,7 @@ const urls = {
 const text = {
   en: {
     name: 'Dmitry Pronin', nav: ['Research', 'Publications', 'Writing', 'Contact'],
-    skip: 'Skip to content', field: 'Digital Humanities', menu: 'Menu',
+    skip: 'Skip to content', menu: 'Menu',
     role: 'Researcher and software developer at HSE University',
     intro: 'I study how word choice reveals who wrote a text. I develop methods in stylometry that explain which words led an algorithm to pick one author over another.',
     about: 'About me', profiles: 'Profiles and writing',
@@ -58,7 +58,7 @@ const text = {
   },
   ru: {
     name: 'Дмитрий Пронин', nav: ['Исследования', 'Публикации', 'Материалы', 'Контакты'],
-    skip: 'Перейти к содержанию', field: 'Цифровая гуманитаристика', menu: 'Меню',
+    skip: 'Перейти к содержанию', menu: 'Меню',
     role: 'Исследователь и разработчик в НИУ ВШЭ',
     intro: 'Изучаю, по каким словам можно узнать автора текста. Разрабатываю методы стилометрии, которые помогают объяснить, почему алгоритм выбрал именно этого автора.',
     about: 'Обо мне', profiles: 'Профили и тексты',
@@ -207,7 +207,7 @@ function document(lang, key, body, meta) {
   gtag('js', new Date());
   gtag('config', 'G-VGW93F30CH');
 </script>`;
-  const head = `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(meta.title)}</title><meta name="description" content="${esc(meta.description)}"><meta name="google-site-verification" content="-tZKN1_AK3pRdSizpO0ij21z4VwoRTKR8ajikITCX8Q"><meta name="theme-color" content="#ffffff"><meta property="og:type" content="website"><meta property="og:title" content="${esc(meta.title)}"><meta property="og:description" content="${esc(meta.description)}"><meta property="og:locale" content="${lang==='ru'?'ru_RU':'en_US'}">${currentUrl ? `<link rel="canonical" href="${currentUrl}"><meta property="og:url" content="${currentUrl}">` + ['en','ru'].map(l=>`<link rel="alternate" hreflang="${l}" href="${base}/${route(l,key)}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${base}/${route('en',key)}">` : ''}<link rel="icon" href="${rel}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${rel}assets/style.css?v=${key === 'cv' ? 4 : 5}"><script defer src="${rel}assets/site.js${key === 'cv' ? '' : '?v=2'}"></script><script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>${googleTag}</head>`;
+  const head = `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(meta.title)}</title><meta name="description" content="${esc(meta.description)}"><meta name="google-site-verification" content="-tZKN1_AK3pRdSizpO0ij21z4VwoRTKR8ajikITCX8Q"><meta name="theme-color" content="#ffffff"><meta property="og:type" content="website"><meta property="og:title" content="${esc(meta.title)}"><meta property="og:description" content="${esc(meta.description)}"><meta property="og:locale" content="${lang==='ru'?'ru_RU':'en_US'}">${currentUrl ? `<link rel="canonical" href="${currentUrl}"><meta property="og:url" content="${currentUrl}">` + ['en','ru'].map(l=>`<link rel="alternate" hreflang="${l}" href="${base}/${route(l,key)}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${base}/${route('en',key)}">` : ''}<link rel="icon" href="${rel}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${rel}assets/style.css?v=${key === 'cv' ? 4 : key ? 5 : 6}"><script defer src="${rel}assets/site.js${key === 'cv' ? '' : '?v=2'}"></script><script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>${googleTag}</head>`;
   const navLabel = lang === 'ru' ? 'Основная навигация' : 'Main navigation';
   const pageLink = id => (key ? local(home(lang)) : '') + '#' + id;
   const researchLink = link(pageLink('research'),t.nav[0]);
@@ -220,7 +220,7 @@ function document(lang, key, body, meta) {
   ].join('');
   const header = key === 'cv' ? `<header class="header wrap"><a class="wordmark" href="${local(home(lang))}">${t.name}<span>Digital Humanities</span></a><nav aria-label="${lang==='ru'?'Основная навигация':'Main navigation'}">${t.nav.slice(0,3).map((label,i)=>link(`${local(home(lang))}#${['research','publications','writing'][i]}`,label)).join('')}${link(local(route(lang,'cv')),t.cv)}${link(`${local(home(lang))}#contact`,t.nav[3])}</nav><div class="languages" aria-label="${lang==='ru'?'Язык':'Language'}">${langs}</div></header>` : `
     <header class="masthead wrap">
-      <a class="brand" href="${key ? local(home(lang)) : '#main'}">${key ? t.name : t.field}</a>
+      <a class="brand" href="${key ? local(home(lang)) : '#main'}">${key ? t.name : '<span lang="en">Digital Humanities</span>'}</a>
       <nav aria-label="${navLabel}">
         ${researchLink}${publicationLink}
         <div class="more-links">${more}</div>
@@ -245,7 +245,7 @@ function profiles(lang) {
     habr: ru ? 'Хабр' : 'Habr',
   };
   return `${profileSymbols}<div class="profiles" role="group" aria-label="${text[lang].profiles}">${Object.entries(labels).map(([id,label])=>
-    `<a href="${esc(urls[id])}" aria-label="${label}"><svg width="23" height="23" aria-hidden="true"><use href="#profile-${id}"/></svg><span aria-hidden="true">${label}</span></a>`
+    `<a href="${esc(urls[id])}" aria-label="${label}"><svg width="${id==='habr'?38:23}" height="23" aria-hidden="true"><use href="#profile-${id}"/></svg><span aria-hidden="true">${label}</span></a>`
   ).join('')}</div>`;
 }
 

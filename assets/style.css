@@ -55,9 +55,8 @@
 .profiles span{visibility:hidden;opacity:0;position:absolute;top:calc(100% + 3px);background:var(--navy);color:#fff;font:14px/1.5 var(--sans);white-space:nowrap;padding:4px 11px;border-radius:4px;z-index:2;pointer-events:none;transition:opacity .15s}
 .profiles a:is(:hover,:focus-visible) span{opacity:1;visibility:visible}
 .profiles a:first-child span{left:0}
-.avatar{position:relative;width:100%;aspect-ratio:1;justify-self:end;isolation:isolate;border-radius:50%}
-.avatar::before{content:'';position:absolute;inset:-1.6% -3.2% -3.2% -1.6%;border-radius:50% 50% 8% 50%;background:#204e89;z-index:-1}
-.avatar img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:55% 44%;border:5px solid white}
+.avatar{width:100%;aspect-ratio:1;justify-self:end;border:1px solid #000;padding:clamp(3px,.54vw,8px);border-radius:50%}
+.avatar img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:55% 44%}
 .studies{background:var(--tint)}
 .study-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 6%;grid-template-areas:'question example' 'link example';align-items:start;padding:clamp(40px,3.8vw,56px) 0}
 .study-preview+.study-preview{border-top:1px solid #c5d6e9}
@@ -213,8 +212,7 @@
   .intro-block{grid-template-columns:1fr clamp(100px,28vw,155px);gap:15px 12px;padding:31px 0 38px}
   .intro-copy{display:contents}
   .intro-block h1{grid-area:1/1;font-size:clamp(39px,10.4vw,57px);line-height:1.02}
-  .avatar{grid-area:1/2;width:96%;margin-right:4%}
-  .avatar img{border-width:3px}
+  .avatar{grid-area:1/2}
   .intro-copy :is(.role,.specialty,.contacts,.profiles){grid-column:1/-1;margin:0}
   .intro-copy .profiles{margin:-6px 0 0 -7px;gap:1px}
   .role{font-size:17px}
@@ -273,7 +271,7 @@
   .choices button{font-size:23px}
   .demo .choices button{font-size:18px}
   .demo .choices{gap:11px}
-  .profiles svg{width:21px;height:21px}
+  .profiles svg{max-width:34px;height:21px}
   .profiles a{width:38px}
   .choices small{font-size:13px}
   .demo table,.notes table,.demo thead th,.notes thead th{font-size:13px}
