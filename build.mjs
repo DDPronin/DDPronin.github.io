@@ -25,7 +25,7 @@ const text = {
   en: {
     name: 'Dmitry Pronin', nav: ['Research', 'Publications', 'Writing', 'Contact'],
     skip: 'Skip to content', menu: 'Menu',
-    role: 'Researcher and software developer at HSE University',
+    role: 'Researcher and software developer at HSE University and Bauman Moscow State Technical University',
     intro: 'I study how word choice reveals who wrote a text. I develop methods in stylometry that explain which words led an algorithm to pick one author over another.',
     about: 'About me', profiles: 'Profiles and writing',
     bio: 'I develop research software at HSE University’s School of Philological Studies and teach on the Literature and Digital Humanities course as a visiting lecturer. I also lead a team of developers at the Research and Education Center at Bauman Moscow State Technical University.',
@@ -59,7 +59,7 @@ const text = {
   ru: {
     name: 'Дмитрий Пронин', nav: ['Исследования', 'Публикации', 'Материалы', 'Контакты'],
     skip: 'Перейти к содержанию', menu: 'Меню',
-    role: 'Исследователь и разработчик в НИУ ВШЭ',
+    role: 'Исследователь и разработчик в НИУ ВШЭ и МГТУ им. Баумана',
     intro: 'Изучаю, по каким словам можно узнать автора текста. Разрабатываю методы стилометрии, которые помогают объяснить, почему алгоритм выбрал именно этого автора.',
     about: 'Обо мне', profiles: 'Профили и тексты',
     bio: 'Работаю программистом и приглашенным преподавателем в Школе филологических наук НИУ ВШЭ. Участвую в преподавании курса "Литература и цифровая гуманитаристика". В Научно-образовательном центре при МГТУ им. Н. Э. Баумана руковожу командой разработчиков.',
